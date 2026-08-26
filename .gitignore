@@ -1,0 +1,14 @@
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.swp
+*~
+
+# 本包运行时产物（不该进版本库）：日志、代理图、1:1 裁切
+*.log
+pi-do-result.txt
+pd_*.jpg
+cr_*.jpg
+
+# 每个用户装到自己机器后会改的本机专属副本（如果你复制一份出来改）
+config.local.jsh

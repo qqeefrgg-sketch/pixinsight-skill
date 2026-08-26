@@ -1,0 +1,12 @@
+# 本包对行尾/BOM 有硬性要求（见 SKILL.md §0，实测踩过的坑）：
+# PI 的脚本预处理器认 CRLF，且 .js/.jsh 一旦带 BOM 就报 SyntaxError（箭头指错行）。
+# 用 .gitattributes 把这个要求钉死，不依赖各个 clone 者本地的 core.autocrlf 设置。
+
+* text=auto
+
+*.js  text eol=crlf
+*.jsh text eol=crlf
+*.ps1 text eol=crlf
+
+# .ps1 另外要求带 UTF-8 BOM（PowerShell 5.1 否则把中文读成乱码）——
+# BOM 是文件内容本身的字节，git 的 eol 转换不会动它，正常提交即可保留。
